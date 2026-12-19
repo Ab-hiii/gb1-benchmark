@@ -1,0 +1,46 @@
+
+  MLDE   single-shot   384 train + 96 test = 480 wells   200 seeds
+  149,361 variants   global max FWAA 8.762
+  5 arms: random+onehot+gbm, random+onehot+panel, random+georgiev+panel, de_seeded+onehot+panel, de_mixed+onehot+panel
+  encoded onehot: (149361, 80) in 0.2s
+  encoded georgiev: (149361, 76) in 0.5s
+
+  mlde_random_onehot_gbm
+    seed 0: trained on 384 (mean fitness 0.094), panel gbm
+            best of 96 FAGA 4.541, A at 41 in 0/96 picks
+    200 campaigns in 96s (0.5s each)
+
+  mlde_random_onehot_panel
+    seed 0: trained on 384 (mean fitness 0.094), panel ridge,rf,gb
+            best of 96 FAGA 4.541, A at 41 in 0/96 picks
+    200 campaigns in 774s (3.9s each)
+
+  mlde_random_georgiev_panel
+    seed 0: trained on 384 (mean fitness 0.094), panel ridge,rf,et
+            best of 96 WYCA 6.044, A at 41 in 1/96 picks
+    200 campaigns in 1199s (6.0s each)
+
+  mlde_de_seeded_onehot_panel
+    seed 0: trained on 373 (mean fitness 0.632), panel rf,gb,ridge
+            best of 96 IWGM 5.229, A at 41 in 0/96 picks
+    200 campaigns in 81145s (405.7s each)
+
+  mlde_de_mixed_onehot_panel
+    seed 0: trained on 384 (mean fitness 0.482), panel gb,rf,et
+            best of 96 TYGM 5.243, A at 41 in 0/96 picks
+    200 campaigns in 2397s (12.0s each)
+
+  ============================================================================================
+  arm                                 train  tr.mean   hit96  hit480    mean  median    best    A@41
+  --------------------------------------------------------------------------------------------
+  mlde_random_onehot_gbm                384    0.081   3.5%    4.0%   6.273   6.343   8.762  51.5%
+  mlde_random_onehot_panel              384    0.081   4.0%    4.5%   6.319   6.343   8.762  55.5%
+  mlde_random_georgiev_panel            384    0.081   5.5%    6.0%   6.522   6.500   8.762  55.5%
+  mlde_de_seeded_onehot_panel           368    0.779   2.0%    7.5%   5.978   5.441   8.762  24.5%
+  mlde_de_mixed_onehot_panel            384    0.463   2.5%    2.5%   5.598   5.243   8.762   8.5%
+  --------------------------------------------------------------------------------------------
+  train    mean distinct training wells       tr.mean  mean fitness of the training set
+  hit96    best of the 96 picks is FWAA        hit480   best of training + picks is FWAA
+  mean/median/best   of best-of-96 across seeds
+  A@41     campaigns whose 96 picks include any A at position 41  (DE: 0.0%)
+
